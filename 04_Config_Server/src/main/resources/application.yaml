@@ -1,0 +1,24 @@
+server:
+  port: 8071
+spring:
+  application:
+    name: "configServer"
+  profiles:
+    active: git
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Punam-hub652/msedcl-config
+          default-label: main
+          timeout: 5  #in seconds
+          clone-on-start: true # copy github repo on startup of application
+          force-pull: true
+#Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        
+     
